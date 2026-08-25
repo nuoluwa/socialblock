@@ -161,6 +161,21 @@ export function buildInjectedScript(site: SiteBlocker): string {
       }
       return null;
     },
+    /**
+     * Walks up at most \`levels\` parents (never past <body>, never past
+     * \`stopSelector\`) and hides what it lands on. For blocks whose wrapper has
+     * no stable selector of its own.
+     */
+    hideUp: function (element, levels, stopSelector) {
+      var node = element;
+      for (var i = 0; i < levels && node && node.parentElement; i++) {
+        var parent = node.parentElement;
+        if (parent === document.body || parent === document.documentElement) break;
+        if (stopSelector && parent.matches && parent.matches(stopSelector)) break;
+        node = parent;
+      }
+      return hide(node);
+    },
     /** Hides every element matching \`selector\` whose text passes \`predicate\`. */
     hideByText: function (selector, predicate, closest) {
       var candidates = qsa(selector);
