@@ -16,9 +16,10 @@ export const instagram: SiteBlocker = {
   redirects: [{ from: '/', to: '/?variant=following', onlyWhenNoQuery: true }],
 
   hide: [
-    // Explore + Reels entry points in the nav bars.
-    'nav a[href^="/explore/"]',
-    '[role="navigation"] a[href^="/explore/"]',
+    // Explore + Reels entry points in the nav bars. Instagram serves search
+    // from /explore/search/..., so those links are explicitly spared.
+    'nav a[href^="/explore/"]:not([href*="search"])',
+    '[role="navigation"] a[href^="/explore/"]:not([href*="search"])',
     'a[href="/explore/"]',
     'a[href="/explore/people/"]',
     'nav a[href^="/reels/"]',
@@ -46,7 +47,7 @@ export const instagram: SiteBlocker = {
       match: 'span, h2, h3, div[role="heading"]',
       text: ['suggested for you', 'suggested posts', 'suggested accounts', 'suggested threads'],
       maxTextLength: 40,
-      closest: 'article',
+      closest: ['article'],
     },
   ],
 

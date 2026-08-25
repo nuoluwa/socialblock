@@ -77,11 +77,19 @@ export function buildInjectedScript(site: SiteBlocker): string {
     }
   }
 
+  // \`selector\` may be a list, in which case the first selector that matches an
+  // ancestor wins — nearest-ancestor semantics would otherwise pick the inner
+  // wrapper and leave the outer container behind as blank space.
   function hideClosest(element, selector) {
     if (!element) return false;
-    var target = element;
-    if (selector && element.closest) target = element.closest(selector) || element;
-    return hide(target);
+    var target = null;
+    if (selector && element.closest) {
+      var selectors = Object.prototype.toString.call(selector) === '[object Array]' ? selector : [selector];
+      for (var i = 0; i < selectors.length && !target; i++) {
+        target = element.closest(selectors[i]);
+      }
+    }
+    return hide(target || element);
   }
 
   function injectStyle() {

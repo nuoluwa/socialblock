@@ -40,8 +40,11 @@ export type TextRule = {
   text: string[];
   /** Require the whole trimmed text to equal the needle rather than contain it. */
   exact?: boolean;
-  /** Ancestor to hide instead of the matched element. */
-  closest?: string;
+  /**
+   * Ancestor to hide instead of the matched element. A list is tried in order,
+   * so the outermost container can be preferred over the nearest wrapper.
+   */
+  closest?: string | string[];
   /** Ignore candidates whose text is longer than this (avoids hitting <body>). */
   maxTextLength?: number;
 };

@@ -43,7 +43,7 @@ export const x: SiteBlocker = {
       match: 'h2[role="heading"] span, [role="heading"] span, aside h2 span',
       text: ['who to follow', 'discover more', 'you might like', 'trends for you', "what's happening"],
       maxTextLength: 40,
-      closest: 'aside, [data-testid="cellInnerDiv"]',
+      closest: ['[data-testid="cellInnerDiv"]', 'aside'],
     },
     {
       // Ads render a short "Ad" / "Promoted" label inside the post.
@@ -51,7 +51,7 @@ export const x: SiteBlocker = {
       text: ['promoted', 'promoted by', 'ad'],
       exact: true,
       maxTextLength: 16,
-      closest: '[data-testid="cellInnerDiv"], article',
+      closest: ['[data-testid="cellInnerDiv"]', 'article'],
     },
   ],
 
@@ -90,7 +90,7 @@ export const x: SiteBlocker = {
 
     // Promoted posts: the tracking wrapper is the reliable marker.
     sb.qsa('[data-testid="placementTracking"]').forEach(function (element) {
-      sb.hideClosest(element, '[data-testid="cellInnerDiv"], article');
+      sb.hideClosest(element, ['[data-testid="cellInnerDiv"]', 'article']);
     });
   `,
 };

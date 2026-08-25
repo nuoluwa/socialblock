@@ -89,14 +89,14 @@ export const youtube: SiteBlocker = {
         'trending',
       ],
       maxTextLength: 60,
-      closest: 'ytm-item-section-renderer, ytm-rich-section-renderer, ytm-shelf-renderer',
+      closest: ['ytm-item-section-renderer', 'ytm-rich-section-renderer', 'ytm-shelf-renderer'],
     },
   ],
 
   sweep: `
     // Fallback for engines without :has() — hide the shelf that owns a Short.
     sb.qsa('ytm-reel-shelf-renderer, ytm-shorts-lockup-view-model, ytm-reel-item-renderer, [is-shorts]').forEach(function (element) {
-      sb.hideClosest(element, 'ytm-rich-section-renderer, ytm-item-section-renderer, ytm-rich-item-renderer, ytm-shelf-renderer');
+      sb.hideClosest(element, ['ytm-rich-section-renderer', 'ytm-item-section-renderer', 'ytm-shelf-renderer', 'ytm-rich-item-renderer']);
     });
 
     // The Shorts entry in the bottom bar has no stable attribute on every build.
